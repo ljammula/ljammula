@@ -9,29 +9,22 @@ among them (Go, Python, Postgres, Redis, Kafka), and stay in the architecture an
 Before that: Lead Data Scientist shipping ML models to production, client-facing consultant with
 Goldman Sachs engineering, and backend Java.
 
-#### By the numbers
-
-| | |
-|---:|---|
-| **41** | agent design patterns with concept, references and a self-quiz; 34 runnable, 8 measured with and without |
-| **48** | data-system patterns as deterministic Go simulations, each run against 30 seeded faults |
-| **17 / 20** | unseen tests passed by unattended, sandboxed agent builds, with zero human interventions (bare Codex: 19 / 20) |
-| **8 → 0** | outward actions a coding agent took once external effects were guarded (9 seeded tasks, one run each) |
-
 #### Flagship work
 
 - **[buildgate](https://github.com/ljammula/buildgate)**: give it a ticket and a spec and it drives a coding agent
   through a sandboxed build-and-verify loop to a PR a human can review. Merge stays human, by design.
-  Go + Temporal, React console, MCP. [Console tour →](https://ljammula.github.io/buildgate/)
+  On 20 benchmark runs it matched bare Codex within noise (17 vs 19 passed) with zero human interventions,
+  unattended and with no network. Go + Temporal, React console, MCP. [Console tour →](https://ljammula.github.io/buildgate/)
 - **[agent-approval-gate](https://github.com/ljammula/agent-approval-gate)**: let agents act inside a business
   without handing them the keys. A person approves, code re-checks the current state, and a ledger keeps every
   decision. Patterns that showed no gain are published too.
 - **[agentic-engineering](https://ljammula.github.io/agentic-engineering/)**: a learning site for 41 agent patterns
-  and 8 practices for engineering with coding agents. The practices are measured in
+  (34 runnable, 8 measured with and without) and 8 practices for engineering with coding agents. The practices are measured in
   [agentic-engineering-starter](https://github.com/ljammula/agentic-engineering-starter): a frozen app and 20 coding
-  tasks with hidden tests.
+  tasks with hidden tests. Guarding external effects took a coding agent's outward actions from 8 to 0
+  (9 seeded tasks, one run each).
 - **[software-design-patterns](https://ljammula.github.io/software-design-patterns/)**: WAL, LSM trees, quorums,
-  fencing tokens, two-phase commit and 43 more, each a Go simulation run without and with the pattern.
+  fencing tokens, two-phase commit and 43 more, each a deterministic Go simulation run without and with the pattern against 30 seeded faults.
 
 <details>
 <summary><b>More projects</b></summary>
