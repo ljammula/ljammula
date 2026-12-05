@@ -1,0 +1,53 @@
+name: Profile drift
+
+# Reports public repos that README.md does not link. It never edits the README.
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  OWNER: ljammula
+  TITLE: "Profile README: public repos not listed"
+  # Public repos deliberately left off the profile.
+  SKIP: "my-mario"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find public repos missing from README.md
+        run: |
+          set -euo pipefail
+          names=$(gh repo list "$OWNER" --visibility public --no-archived --source --json name --jq '.[].name' --limit 200)
+          : > missing.txt
+          for name in $names; do
+            case "$name" in "$OWNER" | "$OWNER.github.io") continue ;; esac
+            case " $SKIP " in *" $name "*) continue ;; esac
+            # Full-name match: the name must be followed by a non-name character or end of line.
+            pattern="(github\.com/$OWNER|$OWNER\.github\.io)/${name//./\\.}([^A-Za-z0-9._-]|\$)"
+            grep -Eiq "$pattern" README.md || echo "$name" >> missing.txt
+          done
+          echo "Checked $(echo "$names" | wc -w | tr -d ' ') public repos; missing: $(tr '\n' ' ' < missing.txt)"
+      - name: Open, update or close the issue
+        run: |
+          set -euo pipefail
+          number=$(gh issue list --state open --limit 200 --json number,title \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ -s missing.txt ]; then
+            { echo "Public repos not linked in README.md:"; echo; sed "s|.*|- https://github.com/$OWNER/&|" missing.txt; } > body.md
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body-file body.md
+            else
+              gh issue create --title "$TITLE" --body-file body.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "All public repos are listed in README.md."
+          fi
