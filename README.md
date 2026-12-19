@@ -4,41 +4,45 @@
 
 > Agents propose. People approve. Code re-checks. Every claim gets a with-and-without number.
 
-Hands-on engineering leader: I lead 8–11 engineers on 10–12 microservices and agents, Tier-0 services
-among them (Go, Python, Postgres, Redis, Kafka), and stay in the architecture and the code.
-Before that: Lead Data Scientist shipping ML models to production, client-facing consultant with
-Goldman Sachs engineering, and backend Java.
+#### Proof
 
-#### Flagship work
+- **[ticket-to-pr](https://github.com/ljammula/ticket-to-pr)**: write a ticket in markdown; Claude Code, Codex or
+  Copilot plans it and, on the local runner, waits for your approval; it builds in a container that cannot reach
+  your keys and opens a PR only after the repo's own checks pass. Runs on a Mac (Colima) or Linux, or on GitHub
+  Actions without the plan wait. The runner never merges.
+- **[agent-approval-gate](https://github.com/ljammula/agent-approval-gate)**: agents propose actions, a person
+  approves, and code re-reads the current state before anything runs, with a ledger of every decision. Of 10
+  patterns measured with and without on one model, 5 won; in the other 5 both arms passed every probe, so they
+  showed no difference. All are published.
+- **[agentic-engineering](https://ljammula.github.io/agentic-engineering/)**: 41 agent design patterns, 34 with
+  runnable examples; 8 patterns measured with and without (Haiku and Codex, 3 runs each). Its practices for coding with agents are measured in
+  **[agentic-engineering-starter](https://github.com/ljammula/agentic-engineering-starter)**, a frozen app with
+  coding tasks the agent never sees the tests for: guarding outward actions cut Claude Code (Sonnet) from 8
+  outward actions to 0 across 9 seeded tasks, one run each, with every task still passing.
+- **[agent-configs](https://github.com/ljammula/agent-configs)**: the instructions, skills and hooks I run Claude
+  Code, Codex and Copilot with; the practices above are exported from here.
+- **[pi-harness](https://github.com/ljammula/pi-harness)**: hardening for the pi coding agent (a diff quality
+  gate, an external-effect guard, Docker containment) for coding with a local model; trial notes are in agent-configs, with no with-and-without
+  number yet.
 
-- **[buildgate](https://github.com/ljammula/buildgate)**: give it a ticket and a spec and it drives a coding agent
-  through a sandboxed build-and-verify loop to a PR a human can review. Merge stays human, by design.
-  On 20 benchmark runs it matched bare Codex within noise (17 vs 19 passed) with zero human interventions,
-  unattended and with no network. Go + Temporal, React console, MCP. [Console tour →](https://ljammula.github.io/buildgate/)
-- **[agent-approval-gate](https://github.com/ljammula/agent-approval-gate)**: let agents act inside a business
-  without handing them the keys. A person approves, code re-checks the current state, and a ledger keeps every
-  decision. Patterns that showed no gain are published too.
-- **[agentic-engineering](https://ljammula.github.io/agentic-engineering/)**: a learning site for 41 agent patterns
-  (34 runnable, 8 measured with and without) and 8 practices for engineering with coding agents. The practices are measured in
-  [agentic-engineering-starter](https://github.com/ljammula/agentic-engineering-starter): a frozen app and 20 coding
-  tasks with hidden tests. Guarding external effects took a coding agent's outward actions from 8 to 0
-  (9 seeded tasks, one run each).
-- **[software-design-patterns](https://ljammula.github.io/software-design-patterns/)**: WAL, LSM trees, quorums,
-  fencing tokens, two-phase commit and 43 more, each a deterministic Go simulation run without and with the pattern against 30 seeded faults.
+Also building, privately: legal research where code checks every citation, a local-first memory for calls,
+local LLM infrastructure, a multi-agent personal assistant, and cross-platform Go + Flutter apps. Details on
+request.
+
+Hands-on engineering leader: I lead an engineering team building microservices and agents, including
+business-critical services (Go, Python, Postgres, Redis, Kafka), and stay in the architecture and the code.
+Before that: Lead Data Scientist shipping ML models to production, client-facing consultant to the
+engineering teams of a global investment bank, and backend Java.
 
 <details>
 <summary><b>More projects</b></summary>
 
 | Project | What it is |
 |---|---|
-| [**agent-configs**](https://github.com/ljammula/agent-configs) | Instructions and skills for Claude Code, Codex and Copilot, plus a harness evaluation: [results](https://ljammula.github.io/agent-configs/) |
-| [**pi-harness**](https://github.com/ljammula/pi-harness) | Hardening for the pi coding agent (contract tests, a diff quality gate, an effect guard, Docker containment) so a local model can code unattended |
+| [**buildgate**](https://github.com/ljammula/buildgate) | The earlier, unattended agent factory: a sandboxed build-and-verify loop to a PR. Over 10 tasks × 2 runs per arm it passed 17 of 20 to bare Codex's 19 (same model), within noise; 0 interventions in both arms. [Console tour](https://ljammula.github.io/buildgate/) |
+| [**software-design-patterns**](https://ljammula.github.io/software-design-patterns/) | WAL, LSM trees, quorums, fencing tokens, two-phase commit and 43 more, each a deterministic Go simulation run without and with the pattern: 32 scored on 30 seeded faults, 16 on a cost metric |
 | [**todo-kafka-service**](https://github.com/ljammula/todo-kafka-service) | Go API whose writes flow through Kafka into Postgres; idempotent consumers, Redis idempotency keys, redelivery on failure |
 | [**todo-service**](https://github.com/ljammula/todo-service) | The same task API over REST and as MCP tools for agents |
-
-Private, details on request: **Nyaysaathi**, legal research where code checks every citation before it is shown
-(Go, pgvector, hybrid search, reranking), and **call-memory**, call capture with Whisper transcription on a
-Mac Studio, an Obsidian vault and MCP search.
 
 </details>
 
