@@ -18,7 +18,7 @@
   runnable examples; 8 patterns measured with and without (Haiku and Codex, 3 runs each). A pattern paid off
   where the model failed without it: an agent loop took Codex from 16-19 to 33-36 of 40 questions, at about 7x the
   cost. Its practices for coding with agents are measured in
-  **[agentic-engineering-starter](https://github.com/ljammula/agentic-engineering-starter)**, a frozen app with
+  **[agentic-engineering-starter](https://github.com/ljammula/agentic-engineering-starter)**, a fixed sample app with
   coding tasks the agent never sees the tests for: guarding outward actions cut Claude Code (Sonnet) from 8
   outward actions to 0 across 9 seeded tasks, one run each, with every task still passing.
 - **[agent-configs](https://github.com/ljammula/agent-configs)**: the instructions, skills and hooks I run Claude
