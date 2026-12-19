@@ -14,8 +14,10 @@
   approves, and code re-reads the current state before anything runs, with a ledger of every decision. Of 10
   patterns measured with and without on one model, 5 won; in the other 5 both arms passed every probe, so they
   showed no difference. All are published.
-- **[agentic-engineering](https://ljammula.github.io/agentic-engineering/)**: 41 agent design patterns, 34 with
-  runnable examples; 8 patterns measured with and without (Haiku and Codex, 3 runs each). Its practices for coding with agents are measured in
+- **[agentic-engineering](https://ljammula.github.io/agentic-engineering/)**: 46 agent design patterns, 39 with
+  runnable examples; 8 patterns measured with and without (Haiku and Codex, 3 runs each). A pattern paid off
+  where the model failed without it: an agent loop took Codex from 16-19 to 33-36 of 40 questions, at about 7x the
+  cost. Its practices for coding with agents are measured in
   **[agentic-engineering-starter](https://github.com/ljammula/agentic-engineering-starter)**, a frozen app with
   coding tasks the agent never sees the tests for: guarding outward actions cut Claude Code (Sonnet) from 8
   outward actions to 0 across 9 seeded tasks, one run each, with every task still passing.
