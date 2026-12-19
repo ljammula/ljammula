@@ -4,6 +4,11 @@
 
 > Agents propose. People approve. Code re-checks. Every claim gets a with-and-without number.
 
+#### Shipped
+
+- **[DayTrix](https://apps.apple.com/us/app/daytrix/id6763190763)**: reminders, checklists, notes, routines, habits and a daily briefing in one app, for
+  planning on your own or together. Free on the App Store for iPhone and iPad; Flutter on a Go API.
+
 #### Proof
 
 - **[ticket-to-pr](https://github.com/ljammula/ticket-to-pr)**: write a ticket in markdown; Claude Code, Codex or
@@ -14,9 +19,11 @@
   approves, and code re-reads the current state before anything runs, with a ledger of every decision. Of 10
   patterns measured with and without on one model, 5 won; in the other 5 both arms passed every probe, so they
   showed no difference. All are published.
-- **[agentic-engineering](https://ljammula.github.io/agentic-engineering/)**: 41 agent design patterns, 34 with
-  runnable examples; 8 patterns measured with and without (Haiku and Codex, 3 runs each). Its practices for coding with agents are measured in
-  **[agentic-engineering-starter](https://github.com/ljammula/agentic-engineering-starter)**, a frozen app with
+- **[agentic-engineering](https://ljammula.github.io/agentic-engineering/)**: 46 agent design patterns, 39 with
+  runnable examples; 8 patterns measured with and without (Haiku and Codex, 3 runs each). A pattern paid off
+  where the model failed without it: an agent loop took Codex from 16-19 to 33-36 of 40 questions, at about 7x the
+  cost. Its practices for coding with agents are measured in
+  **[agentic-engineering-starter](https://github.com/ljammula/agentic-engineering-starter)**, a fixed sample app with
   coding tasks the agent never sees the tests for: guarding outward actions cut Claude Code (Sonnet) from 8
   outward actions to 0 across 9 seeded tasks, one run each, with every task still passing.
 - **[agent-configs](https://github.com/ljammula/agent-configs)**: the instructions, skills and hooks I run Claude
@@ -26,7 +33,7 @@
   number yet.
 
 Also building, privately: legal research where code checks every citation, a local-first memory for calls,
-local LLM infrastructure, a multi-agent personal assistant, and cross-platform Go + Flutter apps. Details on
+local LLM infrastructure, a multi-agent personal assistant, and another cross-platform Go + Flutter app. Details on
 request.
 
 Hands-on engineering leader: I lead an engineering team building microservices and agents, including
