@@ -22,8 +22,8 @@
 - **[pi-harness](https://github.com/ljammula/pi-harness)**: hardening for the pi coding agent (a diff quality
   gate, an external-effect guard, Docker containment) so a local model can do real coding work.
 
-Hands-on engineering leader: I lead 8–11 engineers on 10–12 microservices and agents, Tier-0 services
-among them (Go, Python, Postgres, Redis, Kafka), and stay in the architecture and the code.
+Hands-on engineering leader: I lead an engineering team building microservices and agents, including
+business-critical services (Go, Python, Postgres, Redis, Kafka), and stay in the architecture and the code.
 Before that: Lead Data Scientist shipping ML models to production, client-facing consultant to the
 engineering teams of a global investment bank, and backend Java.
 
