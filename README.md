@@ -4,6 +4,11 @@
 
 > Agents propose. People approve. Code re-checks. Every claim gets a with-and-without number.
 
+#### Shipped
+
+- **[DayTrix](https://apps.apple.com/us/app/daytrix/id6763190763)**: reminders, checklists, notes, routines, habits and a daily briefing in one app, for
+  planning on your own or together. Free on the App Store for iPhone and iPad; Flutter on a Go API.
+
 #### Proof
 
 - **[ticket-to-pr](https://github.com/ljammula/ticket-to-pr)**: write a ticket in markdown; Claude Code, Codex or
@@ -28,7 +33,7 @@
   number yet.
 
 Also building, privately: legal research where code checks every citation, a local-first memory for calls,
-local LLM infrastructure, a multi-agent personal assistant, and cross-platform Go + Flutter apps. Details on
+local LLM infrastructure, a multi-agent personal assistant, and another cross-platform Go + Flutter app. Details on
 request.
 
 Hands-on engineering leader: I lead an engineering team building microservices and agents, including
