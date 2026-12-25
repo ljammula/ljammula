@@ -11,10 +11,10 @@
 
 #### Proof
 
-- **[ticket-to-pr](https://github.com/ljammula/ticket-to-pr)**: write a ticket in markdown; Claude Code, Codex or
-  Copilot plans it and, on the local runner, waits for your approval; it builds in a container that cannot reach
-  your keys and opens a PR only after the repo's own checks pass. Runs on a Mac (Colima) or Linux, or on GitHub
-  Actions without the plan wait. The runner never merges.
+- **[ticket-to-pr](https://github.com/ljammula/ticket-to-pr)**: write a ticket in markdown; on the local
+  runner, Claude Code, Codex or Copilot plans medium and hard tickets and waits for your approval; it builds in a
+  container that cannot reach your keys and opens a PR only after the repo's own checks pass. Runs on a Mac (Colima)
+  or Linux, or on GitHub Actions without the plan. The runner never merges.
 - **[agent-approval-gate](https://github.com/ljammula/agent-approval-gate)**: agents propose actions, a person
   approves, and code re-reads the current state before anything runs, with a ledger of every decision. Of 10
   patterns measured with and without on one model, 5 won; in the other 5 both arms passed every probe, so they
