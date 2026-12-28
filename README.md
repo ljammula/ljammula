@@ -14,8 +14,9 @@
 - **[ticket-to-pr](https://github.com/ljammula/ticket-to-pr)**: write a ticket in markdown; on the local
   runner, Claude Code, Codex or Copilot plans medium and hard tickets and waits for your approval; it builds in a
   container that cannot reach your keys and opens a PR only after the repo's own checks pass. Runs on a Mac (Colima)
-  or Linux, or on GitHub Actions without the plan. The runner never merges. On 35 tasks, with the plan skipped and one
-  run per arm, it passed 34 to the bare agent's 35: no gain shown, on tasks too easy to separate the two.
+  or Linux, or on GitHub Actions without the plan. The runner never merges. No with-and-without gain
+  measured yet: on 35 tasks, Opus 5.6 alone already passed all 35 (34 through the runner, plan off), so they were too
+  easy to tell.
 - **[agent-approval-gate](https://github.com/ljammula/agent-approval-gate)**: agents propose actions, a person
   approves, and code re-reads the current state before anything runs, with a ledger of every decision. Of 10
   patterns measured with and without on one model, 5 won; in the other 5 both arms passed every probe, so they
